@@ -47,7 +47,8 @@ public class DatabaseModule {
 
     private void initializeDefaultData(SupportSQLiteDatabase db) {
         db.execSQL("INSERT INTO servers (server_name, server_url) VALUES ('DEVELOPMENT', 'https://mk-kitchens.com/')");
-        // db.execSQL("INSERT INTO adm_servers (server_name, server_url) VALUES ('BRANCH_NAME', 'https://branch-url.com/')");
+//        db.execSQL("INSERT INTO servers (server_name, server_url) VALUES ('DEVELOPMENT2', 'https://cyber-front.co/')");
+//        db.execSQL("INSERT INTO servers (server_name, server_url) VALUES ('PROD1', 'https://server2.com/')");
     }
 
     private void ensureDefaultData(SupportSQLiteDatabase db) {
@@ -64,6 +65,7 @@ public class DatabaseModule {
         return POSBDatabase.databaseWriteExecutor;
     }
 
+    /** DAOs */
     @Provides
     public ServersDao provideAdminServerDao(POSBDatabase db) {
         return db.serversDao();
